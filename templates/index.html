@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">Мини-мессенджер (Flask + SQLite)</h1>
+          <p class="text-muted mb-4">Работает без WebSocket: сообщения обновляются через AJAX поллинг каждые 3 секунды.</p>
+
+          <div class="d-grid gap-2">
+            <a class="btn btn-primary" href="{{ url_for('login') }}">Войти</a>
+            <a class="btn btn-outline-secondary" href="{{ url_for('register') }}">Регистрация</a>
+          </div>
+
+          <hr class="my-4">
+          <div class="small text-muted">
+            Предустановленные пользователи: <b>user1/pass1</b>, <b>user2/pass2</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-12 col-lg-8 mx-auto">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="h4 mb-0">Контакты</h1>
+      </div>
+
+      <form class="mb-3" method="get">
+        <div class="input-group">
+          <input class="form-control" name="q" placeholder="Поиск пользователей..." value="{{ q }}">
+          <button class="btn btn-outline-secondary" type="submit">Найти</button>
+        </div>
+      </form>
+
+      <div class="list-group shadow-sm">
+        {% for u in users %}
+          <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" href="{{ url_for('chat', user_id=u.id) }}">
+            <div>
+              <div class="fw-semibold">{{ u.username }}</div>
+              <div class="small text-muted">Последняя активность: {{ human_last_seen(u.last_seen) }}</div>
+            </div>
+            <div>
+              {% if is_online(u) %}
+                <span class="badge text-bg-success">онлайн</span>
+              {% else %}
+                <span class="badge text-bg-secondary">оффлайн</span>
+              {% endif %}
+            </div>
+          </a>
+        {% else %}
+          <div class="list-group-item">Пользователи не найдены.</div>
+        {% endfor %}
+      </div>
+
+      <div class="small text-muted mt-3">
+        Обновление статусов работает через активность (поллинг/переходы по страницам).
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

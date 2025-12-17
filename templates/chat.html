@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-12 col-lg-8 mx-auto">
+
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <div class="h5 mb-0">Чат с {{ other.username }}</div>
+          <div class="small" id="chatStatus" class="text-muted">
+            {% if is_online(other) %}
+              <span class="text-success">Онлайн</span>
+            {% else %}
+              <span class="text-muted">Оффлайн</span>
+            {% endif %}
+          </div>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('contacts') }}">Назад</a>
+      </div>
+
+      <div class="chat-shell">
+        <div
+          id="messages"
+          class="messages shadow-sm"
+          data-recipient-id="{{ other.id }}"
+          data-chat-id="{{ chat_id if chat_id else '' }}"
+          data-me-id="{{ current_user.id }}"
+          data-other-name="{{ other.username }}"
+          data-last-message-id="0"
+        >
+          <!-- сообщения подгружаются через JS -->
+        </div>
+
+        <div class="typing d-none mt-2" id="typingIndicator">{{ other.username }} печатает...</div>
+
+        <form class="mt-2" id="sendForm" autocomplete="off">
+          <div class="input-group">
+            <input id="messageText" class="form-control" placeholder="Введите сообщение..." maxlength="2000" required>
+            <button class="btn btn-primary" type="submit">Отправить</button>
+          </div>
+          <div class="form-text">Сообщения обновляются каждые 3 секунды (AJAX поллинг).</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
+
